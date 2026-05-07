@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>💕 Be My Valentine?</title>
+    <title>Come play FIFA?</title>
     <style>
         * {
             margin: 0;
@@ -13,7 +13,9 @@
 
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(135deg, #ffeef8 0%, #ffe4f1 50%, #ffd4e8 100%);
+            background:
+                radial-gradient(ellipse 120% 80% at 50% 100%, rgba(0, 40, 20, 0.95) 0%, transparent 55%),
+                linear-gradient(160deg, #0a2918 0%, #143d28 35%, #0d3020 65%, #051a12 100%);
             min-height: 100vh;
             display: flex;
             justify-content: center;
@@ -23,7 +25,7 @@
             position: relative;
         }
 
-        /* Floating hearts background animation */
+        /* Floating soccer balls */
         @keyframes float {
             0% {
                 transform: translateY(100vh) rotate(0deg);
@@ -41,19 +43,23 @@
             }
         }
 
-        .heart-bg {
+        .ball-bg {
             position: fixed;
             font-size: 20px;
             animation: float linear infinite;
             pointer-events: none;
             z-index: 0;
+            filter: drop-shadow(0 0 8px rgba(74, 222, 128, 0.25));
         }
 
         .container {
-            background: rgba(255, 255, 255, 0.95);
-            border-radius: 30px;
+            background: linear-gradient(145deg, rgba(20, 50, 35, 0.92) 0%, rgba(12, 35, 25, 0.96) 100%);
+            border: 1px solid rgba(74, 222, 128, 0.35);
+            border-radius: 24px;
             padding: 40px 30px;
-            box-shadow: 0 20px 60px rgba(255, 105, 180, 0.3);
+            box-shadow:
+                0 24px 64px rgba(0, 0, 0, 0.45),
+                inset 0 1px 0 rgba(134, 239, 172, 0.12);
             text-align: center;
             max-width: 500px;
             width: 100%;
@@ -84,16 +90,26 @@
                 transform: scale(1);
             }
             50% {
-                transform: scale(1.1);
+                transform: scale(1.08);
             }
         }
 
         h1 {
-            color: #ff4d7d;
+            color: #ecfdf5;
             font-size: 32px;
             margin-bottom: 40px;
             font-weight: 600;
-            line-height: 1.4;
+            line-height: 1.35;
+            text-shadow: 0 2px 16px rgba(34, 197, 94, 0.35);
+        }
+
+        .subtitle {
+            color: #86efac;
+            font-size: 16px;
+            font-weight: 500;
+            margin-top: -28px;
+            margin-bottom: 36px;
+            opacity: 0.9;
         }
 
         .button-container {
@@ -121,7 +137,7 @@
             border-radius: 50px;
             cursor: pointer;
             transition: all 0.3s ease;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            box-shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
             font-family: inherit;
             width: 140px;
             -webkit-tap-highlight-color: transparent;
@@ -129,45 +145,45 @@
         }
 
         .yes-btn {
-            background: linear-gradient(135deg, #ff6b9d 0%, #ff4d7d 100%);
-            color: white;
+            background: linear-gradient(135deg, #22c55e 0%, #15803d 100%);
+            color: #ecfdf5;
             position: relative;
             z-index: 10;
-            transition: left 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94), 
+            transition: left 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94),
                         top 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
         }
-        
+
         .yes-btn:not(.centered) {
-            transition: left 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94), 
+            transition: left 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94),
                         top 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94),
                         transform 0.3s ease;
         }
 
         .yes-btn:not(.centered):hover {
-            transform: scale(1.1);
-            box-shadow: 0 6px 25px rgba(255, 77, 125, 0.4);
+            transform: scale(1.08);
+            box-shadow: 0 8px 28px rgba(34, 197, 94, 0.45);
         }
 
         .yes-btn:not(.centered):active {
-            transform: scale(1.05);
+            transform: scale(1.03);
         }
 
         .yes-btn.centered {
             position: absolute !important;
             left: 50% !important;
             transform: translateX(-50%) !important;
-            transition: left 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94), 
+            transition: left 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94),
                         top 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94),
                         transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) !important;
         }
 
         .yes-btn.centered:hover {
-            box-shadow: 0 6px 25px rgba(255, 77, 125, 0.4);
+            box-shadow: 0 8px 28px rgba(34, 197, 94, 0.45);
         }
 
         .no-btn {
-            background: linear-gradient(135deg, #e0e0e0 0%, #c0c0c0 100%);
-            color: #666;
+            background: linear-gradient(135deg, #3f3f46 0%, #27272a 100%);
+            color: #a1a1aa;
             position: relative;
             transition: all 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
             z-index: 5;
@@ -182,7 +198,6 @@
             transform: scale(1.05);
         }
 
-        /* Success message styles */
         .success-message {
             animation: fadeIn 0.8s ease-out;
         }
@@ -204,21 +219,21 @@
         .success-message h1 {
             font-size: 36px;
             margin-bottom: 20px;
+            color: #ecfdf5;
         }
 
         .success-message p {
-            color: #ff4d7d;
+            color: #86efac;
             font-size: 20px;
             line-height: 1.6;
             margin-bottom: 15px;
         }
 
-        .success-message .heart-rain {
+        .success-message .celebrate {
             font-size: 30px;
             margin-top: 20px;
         }
 
-        /* Desktop-specific adjustments */
         @media (min-width: 481px) {
             .yes-btn,
             .no-btn,
@@ -231,17 +246,22 @@
             }
         }
 
-        /* Mobile-specific adjustments */
         @media (max-width: 480px) {
             .container {
                 padding: 30px 20px;
                 max-width: 95%;
-                border-radius: 25px;
+                border-radius: 20px;
             }
 
             h1 {
                 font-size: 26px;
-                margin-bottom: 30px;
+                margin-bottom: 28px;
+            }
+
+            .subtitle {
+                margin-top: -22px;
+                margin-bottom: 28px;
+                font-size: 14px;
             }
 
             .emoji {
@@ -280,18 +300,17 @@
             }
         }
 
-        /* Extra small screens */
         @media (max-width: 360px) {
             .container {
                 padding: 25px 15px;
             }
 
             h1 {
-                font-size: 24px;
+                font-size: 22px;
             }
 
             .emoji {
-                font-size: 60px;
+                font-size: 56px;
             }
 
             button {
@@ -312,76 +331,66 @@
 </head>
 <body>
     <div class="container" id="mainContainer">
-        <div class="emoji">💝</div>
-        <h1>Will you be my Valentine?</h1>
+        <div class="emoji" aria-hidden="true">⚽</div>
+        <h1>Do you want to come play FIFA?</h1>
+        <p class="subtitle">Kickoff pending your answer</p>
         <div class="button-container" id="buttonContainer">
             <div class="initial-buttons">
-                <button class="yes-btn" id="yesBtn">Yes! 💕</button>
+                <button class="yes-btn" id="yesBtn">Yes ⚽</button>
                 <button class="no-btn" id="noBtn">No</button>
             </div>
         </div>
     </div>
 
     <script>
-        // Create floating hearts background
-        function createFloatingHeart() {
-            const heart = document.createElement('div');
-            heart.className = 'heart-bg';
-            heart.textContent = '💕';
-            heart.style.left = Math.random() * 100 + 'vw';
-            heart.style.animationDuration = (Math.random() * 3 + 5) + 's';
-            heart.style.animationDelay = Math.random() * 5 + 's';
-            document.body.appendChild(heart);
+        function createFloatingBall() {
+            const ball = document.createElement('div');
+            ball.className = 'ball-bg';
+            ball.textContent = '⚽';
+            ball.style.left = Math.random() * 100 + 'vw';
+            ball.style.animationDuration = (Math.random() * 3 + 5) + 's';
+            ball.style.animationDelay = Math.random() * 5 + 's';
+            document.body.appendChild(ball);
 
             setTimeout(() => {
-                heart.remove();
+                ball.remove();
             }, 8000);
         }
 
-        // Create multiple floating hearts
         for (let i = 0; i < 15; i++) {
-            setTimeout(createFloatingHeart, i * 500);
+            setTimeout(createFloatingBall, i * 500);
         }
-        setInterval(createFloatingHeart, 1000);
+        setInterval(createFloatingBall, 1000);
 
-        // Get elements
         const yesBtn = document.getElementById('yesBtn');
         const noBtn = document.getElementById('noBtn');
         const buttonContainer = document.getElementById('buttonContainer');
         const mainContainer = document.getElementById('mainContainer');
 
-        // Track if it's the first interaction
         let isFirstInteraction = true;
         let initialNoPosition = null;
         let lastNoPosition = null;
 
-        // Function to center the Yes button
         function centerYesButton() {
             const container = buttonContainer.getBoundingClientRect();
             const currentYesRect = yesBtn.getBoundingClientRect();
-            
-            // Set current position explicitly as inline styles
+
             yesBtn.style.position = 'absolute';
             yesBtn.style.left = (currentYesRect.left - container.left) + 'px';
             yesBtn.style.top = (currentYesRect.top - container.top) + 'px';
             yesBtn.style.transform = 'none';
-            
-            // Force a reflow to ensure the position is applied
+
             yesBtn.offsetHeight;
-            
-            // Add centered class which will animate to center (with !important in CSS)
+
             yesBtn.classList.add('centered');
         }
 
-        // Function to move the No button to a random position
         function moveNoButton() {
             const container = buttonContainer.getBoundingClientRect();
             const yesButton = yesBtn.getBoundingClientRect();
             const noButton = noBtn.getBoundingClientRect();
-            
-            // On first interaction, move No button first, then center Yes button
+
             if (isFirstInteraction) {
-                // Store initial No button position
                 const initialButtons = document.querySelector('.initial-buttons');
                 if (initialButtons) {
                     const initialRect = noBtn.getBoundingClientRect();
@@ -390,207 +399,185 @@
                         y: initialRect.top - container.top
                     };
                 }
-                
-                // Store Yes button position before any changes
+
                 const currentYesRect = yesBtn.getBoundingClientRect();
                 const yesInitialLeft = currentYesRect.left - container.left;
                 const yesInitialTop = currentYesRect.top - container.top;
-                
-                // Make Yes button absolute positioned at its current location to prevent movement
+
                 yesBtn.style.position = 'absolute';
                 yesBtn.style.left = yesInitialLeft + 'px';
                 yesBtn.style.top = yesInitialTop + 'px';
-                
-                // First, set the No button's current position explicitly before making it absolute
+
                 const currentNoRect = noBtn.getBoundingClientRect();
                 noBtn.style.left = (currentNoRect.left - container.left) + 'px';
                 noBtn.style.top = (currentNoRect.top - container.top) + 'px';
-                
-                // Make No button absolutely positioned (this won't cause a jump now)
+
                 noBtn.classList.add('moving');
-                
-                // Small delay to ensure position is set, then move No button
+
                 setTimeout(() => {
                     placeNoButtonFarAway();
-                    
-                    // Listen for when No button finishes its transition
+
                     let transitionEnded = false;
                     const handleTransitionEnd = (e) => {
-                        // Only trigger once when left property finishes (to avoid double trigger)
                         if (e.propertyName === 'left' && !transitionEnded) {
                             transitionEnded = true;
                             noBtn.removeEventListener('transitionend', handleTransitionEnd);
                             centerYesButton();
                         }
                     };
-                    
+
                     noBtn.addEventListener('transitionend', handleTransitionEnd);
                 }, 50);
-                
+
                 isFirstInteraction = false;
                 return;
             }
-            
-            // For subsequent interactions, just move randomly
+
             placeNoButtonRandomly();
         }
 
-        // Function to place No button far from its original position
         function placeNoButtonFarAway() {
             const container = buttonContainer.getBoundingClientRect();
             const noButton = noBtn.getBoundingClientRect();
             const yesButton = yesBtn.getBoundingClientRect();
-            
+
             const padding = 10;
             const maxX = container.width - noButton.width - padding;
             const maxY = container.height - noButton.height - padding;
-            
-            let randomX, randomY;
+
+            let randomX;
+            let randomY;
             let attempts = 0;
             const maxAttempts = 200;
-            const minDistance = 200; // Minimum distance from original position (increased for bigger jump)
-            
+            const minDistance = 200;
+
             do {
                 randomX = Math.random() * maxX;
                 randomY = Math.random() * maxY;
                 attempts++;
-                
-                // Calculate distance from original position
-                const distanceFromOriginal = initialNoPosition ? 
-                    Math.sqrt(Math.pow(randomX - initialNoPosition.x, 2) + 
-                             Math.pow(randomY - initialNoPosition.y, 2)) : minDistance;
-                
-                // Check if far enough from original position
+
+                const distanceFromOriginal = initialNoPosition
+                    ? Math.sqrt(
+                        Math.pow(randomX - initialNoPosition.x, 2)
+                        + Math.pow(randomY - initialNoPosition.y, 2)
+                    )
+                    : minDistance;
+
                 const farEnough = distanceFromOriginal >= minDistance;
-                
-                // Check if it doesn't overlap with Yes button
+
                 const noLeft = randomX;
                 const noRight = randomX + noButton.width;
                 const noTop = randomY;
                 const noBottom = randomY + noButton.height;
-                
+
                 const yesLeft = yesButton.left - container.left;
                 const yesRight = yesButton.right - container.left;
                 const yesTop = yesButton.top - container.top;
                 const yesBottom = yesButton.bottom - container.top;
-                
+
                 const buffer = 30;
-                const overlaps = !(noRight < yesLeft - buffer || 
-                                   noLeft > yesRight + buffer || 
-                                   noBottom < yesTop - buffer || 
-                                   noTop > yesBottom + buffer);
-                
+                const overlaps = !(noRight < yesLeft - buffer
+                    || noLeft > yesRight + buffer
+                    || noBottom < yesTop - buffer
+                    || noTop > yesBottom + buffer);
+
                 if ((farEnough && !overlaps) || attempts >= maxAttempts) {
                     break;
                 }
             } while (true);
-            
-            // Store the new position
+
             lastNoPosition = { x: randomX, y: randomY };
-            
+
             noBtn.style.left = randomX + 'px';
             noBtn.style.top = randomY + 'px';
         }
 
-        // Function to place No button randomly (for subsequent clicks)
         function placeNoButtonRandomly() {
             const container = buttonContainer.getBoundingClientRect();
             const noButton = noBtn.getBoundingClientRect();
             const yesButton = yesBtn.getBoundingClientRect();
-            
+
             const padding = 10;
             const maxX = container.width - noButton.width - padding;
             const maxY = container.height - noButton.height - padding;
-            
-            let randomX, randomY;
+
+            let randomX;
+            let randomY;
             let attempts = 0;
             const maxAttempts = 200;
-            const minDistanceFromLast = 130; // Minimum distance from previous position
-            
-            // Get current position if we have one
+            const minDistanceFromLast = 130;
+
             const currentX = lastNoPosition ? lastNoPosition.x : (noButton.left - container.left);
             const currentY = lastNoPosition ? lastNoPosition.y : (noButton.top - container.top);
-            
+
             do {
                 randomX = Math.random() * maxX;
                 randomY = Math.random() * maxY;
                 attempts++;
-                
-                // Calculate distance from last position
+
                 const distanceFromLast = Math.sqrt(
-                    Math.pow(randomX - currentX, 2) + 
-                    Math.pow(randomY - currentY, 2)
+                    Math.pow(randomX - currentX, 2)
+                    + Math.pow(randomY - currentY, 2)
                 );
-                
-                // Check if far enough from last position
+
                 const farEnoughFromLast = distanceFromLast >= minDistanceFromLast;
-                
+
                 const noLeft = randomX;
                 const noRight = randomX + noButton.width;
                 const noTop = randomY;
                 const noBottom = randomY + noButton.height;
-                
+
                 const yesLeft = yesButton.left - container.left;
                 const yesRight = yesButton.right - container.left;
                 const yesTop = yesButton.top - container.top;
                 const yesBottom = yesButton.bottom - container.top;
-                
+
                 const buffer = 30;
-                const overlaps = !(noRight < yesLeft - buffer || 
-                                   noLeft > yesRight + buffer || 
-                                   noBottom < yesTop - buffer || 
-                                   noTop > yesBottom + buffer);
-                
+                const overlaps = !(noRight < yesLeft - buffer
+                    || noLeft > yesRight + buffer
+                    || noBottom < yesTop - buffer
+                    || noTop > yesBottom + buffer);
+
                 if ((farEnoughFromLast && !overlaps) || attempts >= maxAttempts) {
                     break;
                 }
             } while (true);
-            
-            // Store the new position
+
             lastNoPosition = { x: randomX, y: randomY };
-            
+
             noBtn.style.left = randomX + 'px';
             noBtn.style.top = randomY + 'px';
         }
 
-        // Buttons start in normal flow, no initialization needed
-
         let touchHandled = false;
 
-        // Move No button on touch start (for mobile)
-        noBtn.addEventListener('touchstart', (e) => {
+        noBtn.addEventListener('touchstart', () => {
             touchHandled = true;
             moveNoButton();
-            // Reset flag after a short delay
             setTimeout(() => {
                 touchHandled = false;
             }, 300);
         }, { passive: true });
 
-        // Move No button on click (for desktop and mobile)
         noBtn.addEventListener('click', (e) => {
             e.preventDefault();
-            // Don't move if touch was already handled
             if (!touchHandled) {
                 moveNoButton();
             }
         });
 
-        // Yes button click handler
         yesBtn.addEventListener('click', () => {
             mainContainer.innerHTML = `
                 <div class="success-message">
-                    <div class="emoji">💖</div>
-                    <h1>Yay! 🎉</h1>
-                    <p>You just made me the happiest person ever!</p>
-                    <p>I can't wait to spend this Valentine's Day with you! 💕</p>
-                    <p>You mean the world to me! ✨</p>
-                    <div class="heart-rain">💕 💖 💝 💗 💓</div>
+                    <div class="emoji" aria-hidden="true">🏆</div>
+                    <h1>Match on!</h1>
+                    <p>See you on the pitch — controller’s yours if you want it.</p>
+                    <p>Bring snacks. Extra time optional.</p>
+                    <div class="celebrate" aria-hidden="true">⚽ 🎮 ⚽</div>
                 </div>
             `;
         });
 
-        // Add touch feedback for Yes button on mobile
         yesBtn.addEventListener('touchstart', () => {
             yesBtn.style.transform = 'scale(1.05)';
         });
